@@ -1,0 +1,19 @@
+[Unit]
+Description=shellrec — zsh + wezterm session recorder
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/shellrec
+Restart=on-failure
+RestartSec=2s
+# Belt and braces: this is a per-user service, but make damn sure
+# we never accidentally try to manage anything outside $HOME.
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/shellrec %t
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
